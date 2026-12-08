@@ -18,6 +18,6 @@ It is bold, warm and playful, and it fits any kind of store: headlines as big as
 
 **Edit it in Wave.** Click any section or line of text to change it, and move, hide or add sections. Or ask Wave's AI agent in plain words; when Spinnaker has no section for what you want, it writes one in its style. Grids, categories, menus and the blog read your Swell data, so new products appear on their own.
 
-**Free.** Spinnaker costs nothing to install, customize or publish.
+**Free and open source.** Spinnaker costs nothing to install, customize or publish, and its source is open under the MIT license.
 
 **Good to know.** Category tiles look plainer without category images. The cart, search, account and blog pages keep a calmer layout in Spinnaker's colors and type. Spinnaker is a general theme, so it has no size charts, mega menu or sections made for one kind of store, and there is no photo zoom or quick view. Star ratings appear only with a reviews app installed.
