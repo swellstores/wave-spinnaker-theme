@@ -18,13 +18,13 @@ export const schema = {
     { id: 'link_href', type: 'url', label: 'Link', default: '/products' },
     { id: 'products', type: 'product_list', label: 'Store products', max: 24, filters: true, default: { from: 'all', sort: 'best_selling', limit: 8 } },
     { id: 'display', type: 'select', label: 'Show as', options: ['grid', 'rail'], default: 'grid' },
-    { id: 'per_row', type: 'select', label: 'Cards per row (wide screens)', options: ['4', '3', '2'], default: '4' },
+    { id: 'per_row', type: 'select', label: 'Cards per row', help: 'For wide screens.', options: ['4', '3', '2'], default: '4' },
     { id: 'heading_size', type: 'select', label: 'Heading size', options: ['huge', 'large', 'medium'], default: 'large' },
     { id: 'tone', type: 'select', label: 'Band color', options: ['page', 'sand', 'soft', 'highlight', 'accent', 'dark'], default: 'page' },
     { id: 'numbers', type: 'select', label: 'Number the cards', options: ['no', 'yes'], default: 'no' },
-    { id: 'show_count', type: 'select', label: 'Product count (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
-    { id: 'show_sort', type: 'select', label: 'Sort (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
-    { id: 'show_filters', type: 'select', label: 'Filters (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_count', type: 'select', label: 'Product count', help: 'For a page\'s own product list.', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_sort', type: 'select', label: 'Sort', help: 'For a page\'s own product list.', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_filters', type: 'select', label: 'Filters', help: 'For a page\'s own product list.', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;
 

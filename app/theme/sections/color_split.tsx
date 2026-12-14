@@ -13,9 +13,9 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Button label', default: 'Explore the shop' },
     { id: 'link_href', type: 'url', label: 'Button link', default: '/products' },
     { id: 'image', type: 'image', label: 'Photo' },
-    { id: 'photo_side', type: 'select', label: 'Photo side (wide screens)', options: ['left', 'right'], default: 'left' },
+    { id: 'photo_side', type: 'select', label: 'Photo side', help: 'For wide screens.', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Words block color', options: ['highlight', 'accent', 'dark', 'soft', 'sand'], default: 'highlight' },
-    { id: 'photo_tone', type: 'select', label: 'Photo block color (shows with no photo)', options: ['accent', 'highlight', 'dark', 'soft', 'sand'], default: 'accent' },
+    { id: 'photo_tone', type: 'select', label: 'Photo block color', help: 'Shows when there is no photo.', options: ['accent', 'highlight', 'dark', 'soft', 'sand'], default: 'accent' },
   ],
 } as const;
 

@@ -8,8 +8,8 @@ export const schema = {
   label: 'Collection masthead',
   fields: [
     { id: 'collection', type: 'collection', label: 'Collection', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no collection)' },
-    { id: 'description', type: 'textarea', label: 'Description (when there is no collection)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when the page has no collection.' },
+    { id: 'description', type: 'textarea', label: 'Description', help: 'Shown when the page has no collection.' },
     { id: 'tone', type: 'select', label: 'Band color', options: ['accent', 'highlight', 'dark', 'soft', 'sand'], default: 'accent' },
     { id: 'show_photo', type: 'select', label: 'Category photo', options: ['show', 'hide'], default: 'show' },
     { id: 'show_children', type: 'select', label: 'Subcategories', options: ['show', 'hide'], default: 'show' },
