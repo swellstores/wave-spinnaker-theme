@@ -40,11 +40,12 @@ const toneOf = (v: unknown, dflt: string) => (typeof v === 'string' && TONES.inc
 // Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
 // its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
 // taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
-// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words, and under
+// 30px a longer word breaks instead.
 const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
 const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
 const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
-const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
+const fit = (text: string, size: string) => `max(16px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -61,8 +62,8 @@ export const styles = `
 & .hr--left > .hr-photo { order: -1; }
 & .hr--solo { grid-template-columns: minmax(0, 1fr); }
 & .hr-words { container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--uk-space-5); padding: var(--hr-pad); }
-& .hr-title { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .92; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
-& .hr-eyebrow { margin: 0; display: inline-flex; align-self: flex-start; padding: 6px 14px; border: 2px solid currentColor; border-radius: var(--uk-radius-pill); font-size: var(--uk-text-sm); font-weight: 600; }
+& .hr-title { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .92; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; overflow-wrap: anywhere; }
+& .hr-eyebrow { box-sizing: border-box; max-width: 100%; margin: 0; overflow-wrap: anywhere; display: inline-flex; align-self: flex-start; padding: 6px 14px; border: 2px solid currentColor; border-radius: var(--uk-radius-pill); font-size: var(--uk-text-sm); font-weight: 600; }
 & .hr-text { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.4; color: var(--uk-color-text-muted); }
 & .hr-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 & .hr-photo { position: relative; overflow: hidden; min-height: 280px; }

@@ -28,11 +28,12 @@ const TONES = ['highlight', 'accent', 'dark', 'soft', 'sand'];
 // Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
 // its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
 // taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
-// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words, and under
+// 26px a longer word breaks instead.
 const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
 const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
 const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
-const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
+const fit = (text: string, size: string) => `max(16px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -47,7 +48,7 @@ export const styles = `
 & .cs-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 & .cs-words { container-type: inline-size; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--uk-space-5); padding: clamp(32px, 6vw, 96px); }
 & .cs-eyebrow { margin: 0; font-size: var(--uk-text-sm); font-weight: 600; }
-& .cs-heading { margin: 0; max-width: 12ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--tn-fg); text-wrap: balance; hyphens: manual; }
+& .cs-heading { margin: 0; max-width: max(12ch, 320px); font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--tn-fg); text-wrap: balance; hyphens: manual; overflow-wrap: anywhere; }
 & .cs-text { margin: 0; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--tn-fg2); }
 & .cs-cta { display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border-radius: var(--uk-radius-pill); background: var(--tn-btn); color: var(--tn-on); font-size: var(--uk-text-md); font-weight: 700; text-decoration: none; }
 & .cs-cta:focus-visible { outline: 3px solid var(--tn-fg); outline-offset: 4px; }
@@ -74,7 +75,7 @@ export default function ColorSplit({ eyebrow, heading, text, link_label, link_hr
       </div>
       <div className={`tn tn-${words} cs-words`}>
         {eyebrow ? <p className="cs-eyebrow">{eyebrow}</p> : null}
-        {heading ? <h2 className="cs-heading" style={{ fontSize: fit(heading, 'clamp(38px, 5vw, 80px)') }}>{heading}</h2> : null}
+        {heading ? <h2 className="cs-heading" style={{ maxWidth: `max(12ch, 320px, ${ems(heading).toFixed(2)}em)`, fontSize: fit(heading, 'clamp(38px, 5vw, 80px)') }}>{heading}</h2> : null}
         {text ? <p className="cs-text">{text}</p> : null}
         {to.link ? <a className="cs-cta" href={to.link}>{link_label}</a> : null}
       </div>

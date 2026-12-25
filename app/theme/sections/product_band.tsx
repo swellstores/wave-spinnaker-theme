@@ -53,11 +53,12 @@ function percentOff(p: ProductData): number | null {
 // Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
 // its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
 // taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
-// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words, and under
+// 26px a longer word breaks instead.
 const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
 const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
 const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
-const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
+const fit = (text: string, size: string) => `max(16px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -74,7 +75,7 @@ export const styles = `
 & .pb--bare { padding-top: var(--uk-space-6); }
 & .pb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
 & .pb-head > div { container-type: inline-size; flex: 1 1 18em; }
-& .pb-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
+& .pb-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; overflow-wrap: anywhere; }
 & .pb-more { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: var(--uk-border-width, 2px) solid var(--uk-color-line-strong); border-radius: var(--uk-radius-pill); font-weight: 600; color: var(--uk-color-heading); text-decoration: none; }
 & .pb-more:focus-visible, & .pb-link:focus-visible { outline: 3px solid var(--uk-color-heading); outline-offset: 3px; }
 & .pb-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: var(--uk-space-4); border-bottom: var(--uk-border-width, 2px) solid var(--uk-color-line-strong); }

@@ -72,15 +72,15 @@ const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w]
 const fit = (text: string, size: string) => `max(26px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 
 export const styles = `
-& .tn { background: var(--tn-bg); color: var(--tn-fg); }
+& .tn { --tn-sale: var(--uk-color-sale); background: var(--tn-bg); color: var(--tn-fg); }
 & .tn-page, & .tn-sand { --tn-fg: var(--uk-color-heading); --tn-fg2: var(--uk-color-text-muted); --tn-btn: var(--uk-color-accent); --tn-on: var(--uk-color-on-accent); --tn-link: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .tn-page { --tn-bg: var(--uk-color-bg); }
 & .tn-sand { --tn-bg: var(--uk-color-muted-bg); }
 & .tn-soft { --tn-bg: var(--uk-color-accent-soft); --tn-fg: var(--uk-color-heading); --tn-fg2: var(--uk-color-text-muted); --tn-btn: var(--uk-color-accent); --tn-on: var(--uk-color-on-accent); --tn-link: var(--uk-color-accent-strong); }
-& .tn-highlight { --tn-bg: var(--uk-color-highlight); --tn-fg: var(--uk-color-heading); --tn-fg2: var(--uk-color-heading); --tn-btn: var(--uk-color-heading); --tn-on: var(--uk-color-bg); --tn-link: var(--uk-color-heading); }
-& .tn-accent { --tn-bg: var(--uk-color-accent); --tn-fg: var(--uk-color-on-accent); --tn-fg2: var(--uk-color-on-accent); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-on-accent); }
-& .tn-dark { --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-fg2: color-mix(in srgb, var(--uk-color-bg) 82%, var(--uk-color-heading)); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-highlight); }
-& .tn-in { --uk-color-bg: var(--tn-bg); --uk-color-surface: var(--tn-bg); --uk-color-heading: var(--tn-fg); --uk-color-ink: var(--tn-fg); --uk-color-text-muted: var(--tn-fg2); --uk-color-text-subtle: var(--tn-fg2); --uk-color-accent: var(--tn-btn); --uk-color-on-accent: var(--tn-on); --uk-color-accent-text: var(--tn-link); --uk-color-line: color-mix(in srgb, var(--tn-fg) 22%, transparent); --uk-color-line-strong: var(--tn-fg); --uk-color-outline: var(--tn-fg); --uk-color-tile: color-mix(in srgb, var(--tn-fg) 9%, var(--tn-bg)); --uk-color-muted-bg: color-mix(in srgb, var(--tn-fg) 6%, var(--tn-bg)); }
+& .tn-highlight { --tn-sale: var(--tn-fg); --tn-bg: var(--uk-color-highlight); --tn-fg: var(--uk-color-heading); --tn-fg2: var(--uk-color-heading); --tn-btn: var(--uk-color-heading); --tn-on: var(--uk-color-bg); --tn-link: var(--uk-color-heading); }
+& .tn-accent { --tn-sale: var(--tn-fg); --tn-bg: var(--uk-color-accent); --tn-fg: var(--uk-color-on-accent); --tn-fg2: var(--uk-color-on-accent); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-on-accent); }
+& .tn-dark { --tn-sale: var(--tn-fg); --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-fg2: color-mix(in srgb, var(--uk-color-bg) 82%, var(--uk-color-heading)); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-highlight); }
+& .tn-in { --uk-color-bg: var(--tn-bg); --uk-color-surface: var(--tn-bg); --uk-color-heading: var(--tn-fg); --uk-color-ink: var(--tn-fg); --uk-color-text-muted: var(--tn-fg2); --uk-color-text-subtle: var(--tn-fg2); --uk-color-sale: var(--tn-sale); --uk-color-accent: var(--tn-btn); --uk-color-on-accent: var(--tn-on); --uk-color-accent-text: var(--tn-link); --uk-color-line: color-mix(in srgb, var(--tn-fg) 22%, transparent); --uk-color-line-strong: var(--tn-fg); --uk-color-outline: var(--tn-fg); --uk-color-tile: color-mix(in srgb, var(--tn-fg) 9%, var(--tn-bg)); --uk-color-muted-bg: color-mix(in srgb, var(--tn-fg) 6%, var(--tn-bg)); }
 & .ps { --ps-pad: clamp(22px, 3vw, 44px); padding: var(--uk-space-6) 0 var(--uk-section-md); }
 & .ps-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
 & .ps-photos { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 20px); display: grid; gap: 14px; padding: clamp(14px, 2vw, 28px); border-radius: var(--uk-radius-lg); }
@@ -122,7 +122,7 @@ export const styles = `
 export default function ProductStage(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>;
+  if (!item) return <section className="uk-if-blocks"><div className="uk-container uk-container--wide"><div className="uk-product-info">{p.blocks}</div></div></section>; // no product: the merchant’s text blocks alone
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];

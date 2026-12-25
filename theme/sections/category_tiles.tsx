@@ -4,7 +4,8 @@ import { Icon, Image, safeUrl } from 'ui-kit';
 // The store's categories as big tiles of flat color, each with its name set large, a round arrow and the category's own
 // photo in a circle (or filling the tile below the name). The name has its own band at the top, as large as its longest
 // word allows, at most three lines; the photo takes the room under it, so a long name never runs over the photo. Mixed
-// colors take turns through the theme's block colors; one color paints every tile. Nothing without categories.
+// colors take turns through the theme's block colors; one color paints every tile. A tile alone in its row takes the whole row, low
+// and wide. Nothing without categories.
 export const schema = {
   label: 'Category tiles',
   fields: [
@@ -28,11 +29,12 @@ const ONE = ['accent', 'highlight', 'dark', 'soft', 'sand'];
 // Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
 // its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
 // taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
-// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words, and under
+// 20px a longer word breaks instead.
 const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
 const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
 const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
-const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
+const fit = (text: string, size: string) => `max(16px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 const RATIO: Record<string, string> = { tall: '4 / 5', square: '1 / 1', wide: '4 / 3' };
 
 export const styles = `
@@ -45,10 +47,10 @@ export const styles = `
 & .ct { padding: var(--uk-section-md) 0; }
 & .ct-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
 & .ct-head > div { container-type: inline-size; flex: 1 1 18em; }
-& .ct-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
+& .ct-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; overflow-wrap: anywhere; }
 & .ct-grid { display: grid; grid-template-columns: repeat(var(--ct-cols), minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
 & .ct-tile { --ct-pad: clamp(18px, 2.2vw, 30px); container-type: inline-size; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; aspect-ratio: var(--ct-ratio); padding: var(--ct-pad); overflow: hidden; border-radius: var(--uk-radius-lg); text-decoration: none; isolation: isolate; }
-& .ct-name { margin: 0; max-width: 11ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: inherit; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-bottom: .12em; }
+& .ct-name { margin: 0; max-width: 11ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: inherit; hyphens: manual; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-bottom: .12em; }
 & .ct-go { position: absolute; z-index: 1; inset-inline-end: var(--ct-pad); bottom: var(--ct-pad); display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tn-fg); color: var(--tn-bg); }
 & .ct-circle { grid-row: 2; justify-self: end; align-self: center; height: min(100%, 72cqi); aspect-ratio: 1; margin-inline-end: calc(-1 * var(--ct-pad) - 10cqi); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--tn-ring); }
 & .ct-circle > img, & .ct-fill > img { width: 100%; height: 100%; object-fit: cover; }
@@ -59,6 +61,13 @@ export const styles = `
   & .ct-tile:hover .ct-go { transform: rotate(calc(-45deg * var(--uk-dir, 1))) scale(1.06); }
   & .ct-circle { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   & .ct-tile:hover .ct-circle { transform: scale(1.05); }
+}
+@media (min-width: 561px) {
+  & .ct-grid > li:only-child .ct-tile { aspect-ratio: 5 / 2; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  & .ct-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  & .ct-grid > li:last-child:nth-child(odd) .ct-tile { aspect-ratio: 5 / 2; }
 }
 @media (max-width: 900px) {
   & .ct-grid { --ct-cols: 2 !important; }

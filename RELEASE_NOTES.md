@@ -12,3 +12,8 @@ Whole category descriptions, more links in the header, and returns from the orde
 - **Returns.** While your store takes returns, a customer's order links to your return page. You can change or remove the link's words in Store text.
 - **Cart and account.** When a change doesn't go through, shoppers are asked to try again.
 - **Prices.** Long sale prices stay inside their product card on phones.
+- **Statement block.** It is easy to read on your own colors: with a background color of your own, the second line takes your text color. On phones its sticker keeps the margin and its ring stays under the words.
+- **Category tiles.** A tile alone in its row takes the whole row.
+- **Sale prices.** They are easy to read on dark and highlight product panels.
+- **Slideshows, videos and text.** A slideshow with the Banner height grows on a phone, so its words and buttons are never cut off. Line breaks you type in an intro, an FAQ answer, the footer or the newsletter show on your store. Upright videos sit side by side in one row.
+- **Orders and subscriptions.** An order shows what gift cards and account credit paid and what was refunded, and a free trial shows in the cart and on orders.
