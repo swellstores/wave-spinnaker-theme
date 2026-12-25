@@ -1,5 +1,5 @@
 import type { CollectionData, Translate } from 'ui-kit';
-import { Breadcrumbs, Image } from 'ui-kit';
+import { Breadcrumbs, Image, RichText } from 'ui-kit';
 
 // A category's opening block: a full-width band of color with the trail, the category's name as large as it fits, its
 // description, its subcategories as round-edged links and its own photo in a circle on wide screens. On a category page
@@ -43,25 +43,32 @@ export const styles = `
 & .cm-words { container-type: inline-size; }
 & .cm-name { margin: var(--uk-space-4) 0 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .9; letter-spacing: -.045em; color: var(--tn-fg); text-wrap: balance; hyphens: manual; }
 & .cm-text { margin: var(--uk-space-4) 0 0; max-width: 56ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--tn-fg2); }
+& .cm-text .uk-text { font-size: inherit; }
+& .cm-text a { color: inherit; }
+& .cm-rest { position: relative; margin-top: var(--uk-space-6); }
 & .cm-kids { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--uk-space-6) 0 0; padding: 0; list-style: none; }
 & .cm-kid { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--tn-fg); border-radius: var(--uk-radius-pill); color: var(--tn-fg); font-weight: 600; text-decoration: none; }
 & .cm-kid:hover { background: var(--tn-fg); color: var(--tn-bg); }
 & .cm-kid:focus-visible { outline: 3px solid var(--tn-fg); outline-offset: 3px; }
 & .cm-photo { justify-self: end; width: min(100%, 420px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 clamp(8px, 1vw, 14px) var(--tn-pop); }
 & .cm-photo > img { width: 100%; height: 100%; object-fit: cover; }
-& .cm-disc { position: absolute; right: -7vw; top: -9vw; width: 30vw; aspect-ratio: 1; border-radius: 50%; background: var(--tn-pop); opacity: .95; }
+& .cm-disc { position: absolute; inset-inline-end: -7vw; top: -9vw; width: 30vw; aspect-ratio: 1; border-radius: 50%; background: var(--tn-pop); opacity: .95; }
 @media (max-width: 900px) {
   & .cm-grid--photo { grid-template-columns: minmax(0, 1fr); }
   & .cm-photo { display: none; }
-  & .cm-disc { width: 44vw; right: -14vw; top: -16vw; }
+  & .cm-disc { width: 44vw; inset-inline-end: -14vw; top: -16vw; }
 }
 `;
 
 export default function CollectionMasthead({ t, collection, heading, description, tone, show_photo, show_children }: Props) {
   const c = collection && typeof collection === 'object' ? collection : null;
   const title = (c ? c.name : heading) ?? '';
-  const text = c ? (Array.isArray(c.description) ? c.description.map((b) => b.text).filter(Boolean) : []) : description ? [description] : [];
-  if (!title && !text.length) return null;
+  // its opening paragraphs in the band; the rest of what the merchant wrote stands under it
+  const all = c && Array.isArray(c.description) ? c.description : [];
+  const stop = all.findIndex((b, i) => i === 3 || b.kind !== 'p');
+  const lead = stop < 0 ? all : all.slice(0, stop);
+  const rest = all.slice(lead.length);
+  if (!title && !all.length && (c || !description)) return null;
   const photo = c?.image && show_photo !== 'hide' ? c.image : null;
   const children = c && show_children !== 'hide' && Array.isArray(c.children) ? c.children : [];
   const band = TONES.includes(tone ?? '') ? tone : 'accent';
@@ -73,7 +80,7 @@ export default function CollectionMasthead({ t, collection, heading, description
           <div className="cm-words">
             {c ? <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, c.parent, { name: c.name, url: c.url }]} label={t('navigation.breadcrumb')} /> : null}
             {title ? <h1 className="cm-name" style={{ fontSize: fit(title, 'clamp(52px, 9vw, 144px)') }}>{title}</h1> : null}
-            {text.slice(0, 3).map((x, i) => <p key={i} className="cm-text">{x}</p>)}
+            {lead.length ? <div className="cm-text"><RichText value={lead} /></div> : !c && description ? <p className="cm-text">{description}</p> : null}
             {children.length ? (
               <nav aria-label={t('collection.subcategories') || undefined}>
                 <ul className="cm-kids">
@@ -84,6 +91,7 @@ export default function CollectionMasthead({ t, collection, heading, description
           </div>
           {photo ? <div className="cm-photo"><Image image={photo} sizes="(max-width: 900px) 0px, 420px" priority /></div> : null}
         </div>
+        {rest.length ? <div className="cm-text cm-rest"><RichText value={rest} /></div> : null}
       </div>
     </section>
   );

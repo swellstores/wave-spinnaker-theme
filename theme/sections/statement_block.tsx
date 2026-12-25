@@ -64,12 +64,12 @@ export const styles = `
 & .sb-eyebrow { margin: 0 0 var(--uk-space-5); font-size: var(--uk-text-sm); font-weight: 600; opacity: .9; }
 & .sb-cta { display: inline-flex; align-items: center; min-height: 56px; margin-top: var(--uk-space-7); padding: 0 32px; border-radius: var(--uk-radius-pill); background: var(--sb-two); color: var(--sb-two-on); font-size: var(--uk-text-md); font-weight: 700; text-decoration: none; }
 & .sb-cta:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-& .sb-sticker { position: absolute; z-index: 2; right: clamp(16px, 6vw, 96px); top: clamp(24px, 5vw, 72px); display: grid; place-items: center; width: clamp(104px, 13vw, 176px); aspect-ratio: 1; padding: 14px; border-radius: 50%; background: var(--sb-two); color: var(--sb-two-on); font-family: var(--uk-font-heading); font-size: clamp(15px, 1.6vw, 21px); font-weight: 800; line-height: 1.05; text-align: center; transform: rotate(-12deg); }
+& .sb-sticker { position: absolute; z-index: 2; inset-inline-end: clamp(16px, 6vw, 96px); top: clamp(24px, 5vw, 72px); display: grid; place-items: center; width: clamp(104px, 13vw, 176px); aspect-ratio: 1; padding: 14px; border-radius: 50%; background: var(--sb-two); color: var(--sb-two-on); font-family: var(--uk-font-heading); font-size: clamp(15px, 1.6vw, 21px); font-weight: 800; line-height: 1.05; text-align: center; transform: rotate(calc(-12deg * var(--uk-dir, 1))); }
 & .sb--sticker { --sb-room: clamp(112px, 15vw, 210px); }
-& .sb--sticker .sb-words { padding-right: var(--sb-room); }
-& .sb-ring { position: absolute; z-index: 0; right: -12vw; bottom: -30vw; width: 46vw; aspect-ratio: 1; border-radius: 50%; border: clamp(18px, 2.4vw, 36px) solid var(--sb-two); }
+& .sb--sticker .sb-words { padding-inline-end: var(--sb-room); }
+& .sb-ring { position: absolute; z-index: 0; inset-inline-end: -12vw; bottom: -30vw; width: 46vw; aspect-ratio: 1; border-radius: 50%; border: clamp(18px, 2.4vw, 36px) solid var(--sb-two); }
 @media (max-width: 560px) {
-  & .sb-sticker { position: relative; right: auto; top: auto; margin: 0 0 var(--uk-space-5) auto; }
+  & .sb-sticker { position: relative; inset-inline-end: auto; top: auto; margin: 0 0 var(--uk-space-5); margin-inline-start: auto; }
   & .sb--sticker { --sb-room: 0px; }
   & .sb-ring { width: 80vw; bottom: -56vw; }
 }
@@ -89,7 +89,7 @@ export default function StatementBlock({ eyebrow, line_one, line_two, sticker, l
     <section className={`sb sb-${block} sb-2-${two_color}${sticker ? ' sb--sticker' : ''}`} style={{ ...sectionColours(colours) }}>
       <span className="sb-ring" aria-hidden="true" />
       {sticker ? <p className="sb-sticker">{sticker}</p> : null}
-      <div className="uk-container uk-container--wide sb-in" style={{ position: 'relative', textAlign: center ? 'center' : 'left' }}>
+      <div className="uk-container uk-container--wide sb-in" style={{ position: 'relative', textAlign: center ? 'center' : 'start' }}>
         {eyebrow ? <p className="sb-eyebrow">{eyebrow}</p> : null}
         <h2 className="sb-words" style={{ fontSize: fit(`${one} ${two}`, max), maxWidth: center ? undefined : '13ch', marginInline: center ? 'auto' : undefined }}>
           {one ? <span>{one}</span> : null}

@@ -69,7 +69,7 @@ const TILES = ['sand', 'highlight', 'soft', 'accent'];
 const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
 const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
 const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
-const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
+const fit = (text: string, size: string) => `max(26px, min(${size}, calc(100cqi / ${ems(text).toFixed(2)})))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -93,7 +93,7 @@ export const styles = `
 & .ps-panel { container-type: inline-size; padding: var(--ps-pad); border-radius: var(--uk-radius-lg); }
 & .ps-panel [data-block]:empty { display: none; }
 & .ps-panel .uk-product-trail { margin-bottom: var(--uk-space-4); }
-& .ps-panel [data-block-type="product_title"] > .uk-heading { margin: 0; font-family: var(--uk-font-heading); font-size: var(--ps-fit); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
+& .ps-panel [data-block-type="product_title"] > .uk-heading { margin: 0; font-family: var(--uk-font-heading); font-size: var(--ps-fit); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; overflow-wrap: anywhere; }
 & .ps-panel .uk-product-rating { gap: 10px; margin: 12px 0 0; color: inherit; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars { gap: 2px; color: inherit; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars > svg { stroke: none; }

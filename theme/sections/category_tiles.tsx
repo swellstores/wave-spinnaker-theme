@@ -49,14 +49,14 @@ export const styles = `
 & .ct-grid { display: grid; grid-template-columns: repeat(var(--ct-cols), minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
 & .ct-tile { --ct-pad: clamp(18px, 2.2vw, 30px); container-type: inline-size; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; aspect-ratio: var(--ct-ratio); padding: var(--ct-pad); overflow: hidden; border-radius: var(--uk-radius-lg); text-decoration: none; isolation: isolate; }
 & .ct-name { margin: 0; max-width: 11ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: inherit; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-bottom: .12em; }
-& .ct-go { position: absolute; z-index: 1; right: var(--ct-pad); bottom: var(--ct-pad); display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tn-fg); color: var(--tn-bg); }
-& .ct-circle { grid-row: 2; justify-self: end; align-self: center; height: min(100%, 72cqi); aspect-ratio: 1; margin-right: calc(-1 * var(--ct-pad) - 10cqi); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--tn-ring); }
+& .ct-go { position: absolute; z-index: 1; inset-inline-end: var(--ct-pad); bottom: var(--ct-pad); display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tn-fg); color: var(--tn-bg); }
+& .ct-circle { grid-row: 2; justify-self: end; align-self: center; height: min(100%, 72cqi); aspect-ratio: 1; margin-inline-end: calc(-1 * var(--ct-pad) - 10cqi); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--tn-ring); }
 & .ct-circle > img, & .ct-fill > img { width: 100%; height: 100%; object-fit: cover; }
 & .ct-fill { grid-row: 2; margin: 0 calc(-1 * var(--ct-pad)) calc(-1 * var(--ct-pad)); overflow: hidden; }
 & .ct-tile:focus-visible { outline: 3px solid var(--uk-color-heading); outline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   & .ct-go { transition: transform .25s ease; }
-  & .ct-tile:hover .ct-go { transform: rotate(-45deg) scale(1.06); }
+  & .ct-tile:hover .ct-go { transform: rotate(calc(-45deg * var(--uk-dir, 1))) scale(1.06); }
   & .ct-circle { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   & .ct-tile:hover .ct-circle { transform: scale(1.05); }
 }
@@ -66,7 +66,7 @@ export const styles = `
 @media (max-width: 560px) {
   & .ct-grid { --ct-cols: 1 !important; }
   & .ct-tile { aspect-ratio: 16 / 10; }
-  & .ct-circle { align-self: start; height: 48cqi; margin-right: calc(-1 * var(--ct-pad) - 5cqi); }
+  & .ct-circle { align-self: start; height: 48cqi; margin-inline-end: calc(-1 * var(--ct-pad) - 5cqi); }
 }
 `;
 
@@ -76,6 +76,7 @@ export default function CategoryTiles({ eyebrow, heading, link_label, link_href,
   const cols = Math.min(items.length, 4);
   const to = { link: link_label ? safeUrl(link_href) : undefined };
   const size = `clamp(28px, ${cols > 3 ? '3.4vw' : '4.4vw'}, 64px)`;
+  const names = items.map((c) => c.name).join(' '); // one size for every tile: the longest word's
   const toneAt = (i: number) => (colors === 'mixed' || !ONE.includes(colors) ? MIXED.at(i % MIXED.length) : colors);
   return (
     <section className="ct">
@@ -93,7 +94,7 @@ export default function CategoryTiles({ eyebrow, heading, link_label, link_href,
           {items.map((c, i) => (
             <li key={c.id}>
               <a className={`tn tn-${toneAt(i)} ct-tile`} href={c.url}>
-                {heading ? <h3 className="ct-name" style={{ fontSize: fit(c.name, size) }}>{c.name}</h3> : <h2 className="ct-name" style={{ fontSize: fit(c.name, size) }}>{c.name}</h2>}
+                {heading ? <h3 className="ct-name" style={{ fontSize: fit(names, size) }}>{c.name}</h3> : <h2 className="ct-name" style={{ fontSize: fit(names, size) }}>{c.name}</h2>}
                 {c.image && photo === 'fill' ? <span className="ct-fill"><Image image={c.image} alt="" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" /></span> : null}
                 {c.image && photo === 'circle' ? <span className="ct-circle"><Image image={c.image} alt="" sizes="(max-width: 560px) 52vw, (max-width: 900px) 36vw, 18vw" /></span> : null}
                 <span className="ct-go" aria-hidden="true"><Icon name="arrow" size={22} /></span>

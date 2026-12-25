@@ -69,10 +69,10 @@ export const styles = `
 & .hr-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 & .hr-art { position: absolute; inset: 0; }
 & .hr-art > span { position: absolute; display: block; }
-& .hr-sun { width: 62%; aspect-ratio: 1; right: -8%; top: 10%; border-radius: 50%; background: var(--tn-pop); }
-& .hr-half { width: 54%; aspect-ratio: 2 / 1; left: 8%; bottom: 0; border-radius: 999px 999px 0 0; background: var(--tn-deep); }
-& .hr-bars { width: 30%; height: 34%; left: 10%; top: 12%; background: repeating-linear-gradient(90deg, var(--tn-fg) 0 10px, transparent 10px 22px); }
-& .hr-dot { width: 14%; aspect-ratio: 1; right: 18%; bottom: 14%; border-radius: 50%; background: var(--uk-color-bg); box-shadow: 0 0 0 6px var(--tn-fg); }
+& .hr-sun { width: 62%; aspect-ratio: 1; inset-inline-end: -8%; top: 10%; border-radius: 50%; background: var(--tn-pop); }
+& .hr-half { width: 54%; aspect-ratio: 2 / 1; inset-inline-start: 8%; bottom: 0; border-radius: 999px 999px 0 0; background: var(--tn-deep); }
+& .hr-bars { width: 30%; height: 34%; inset-inline-start: 10%; top: 12%; background: repeating-linear-gradient(calc(90deg * var(--uk-dir, 1)), var(--tn-fg) 0 10px, transparent 10px 22px); }
+& .hr-dot { width: 14%; aspect-ratio: 1; inset-inline-end: 18%; bottom: 14%; border-radius: 50%; background: var(--uk-color-bg); box-shadow: 0 0 0 6px var(--tn-fg); }
 @media (max-width: 900px) {
   & .hr, & .hr--left { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   & .hr--left > .hr-photo { order: 0; }

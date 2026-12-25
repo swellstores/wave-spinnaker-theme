@@ -79,25 +79,24 @@ export const styles = `
 & .pb-more:focus-visible, & .pb-link:focus-visible { outline: 3px solid var(--uk-color-heading); outline-offset: 3px; }
 & .pb-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: var(--uk-space-4); border-bottom: var(--uk-border-width, 2px) solid var(--uk-color-line-strong); }
 & .pb-count { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); font-weight: 700; color: var(--uk-color-heading); }
-& .pb-grid { display: grid; grid-template-columns: repeat(var(--pb-cols), minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); margin: var(--uk-space-6) 0 0; padding: 0 6px 6px 0; list-style: none; }
+& .pb-grid { display: grid; grid-template-columns: repeat(var(--pb-cols), minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); margin: var(--uk-space-6) 0 0; padding: 0 0 6px; padding-inline-end: 6px; list-style: none; }
 & .pb-head + .pb-grid { margin-top: 0; }
 & .pb-rail { grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--pb-cols) - 1) * clamp(18px, 2vw, 28px)) / var(--pb-cols)); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
 & .pb-rail > li { scroll-snap-align: start; }
-& .pb-card { position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 10px 10px 14px; border: var(--uk-border-width, 2px) solid var(--uk-color-line-strong); border-radius: var(--uk-radius-lg); background: var(--uk-color-bg); box-shadow: 6px 6px 0 var(--uk-color-line-strong); }
+& .pb-card { position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 10px 10px 14px; border: var(--uk-border-width, 2px) solid var(--uk-color-line-strong); border-radius: var(--uk-radius-lg); background: var(--uk-color-bg); box-shadow: calc(6px * var(--uk-dir, 1)) 6px 0 var(--uk-color-line-strong); }
 & .pb-link { display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; color: inherit; text-decoration: none; border-radius: var(--uk-radius-md); }
 & .pb-photo { position: relative; aspect-ratio: 1 / 1; border-radius: var(--uk-radius-md); }
 & .pb-alt { position: absolute; inset: 0; opacity: 0; }
 & .pb-alt > img { width: 100%; height: 100%; object-fit: cover; }
 & .pb-link:hover .pb-alt, & .pb-link:focus-visible .pb-alt { opacity: 1; }
-& .pb-sticker { position: absolute; top: 10px; left: 10px; padding: 6px 12px; border-radius: var(--uk-radius-pill); background: var(--tn-pop); color: var(--tn-pop-on); font-size: 13px; font-weight: 700; line-height: 1.2; }
+& .pb-sticker { position: absolute; top: 10px; inset-inline-start: 10px; padding: 6px 12px; border-radius: var(--uk-radius-pill); background: var(--tn-pop); color: var(--tn-pop-on); font-size: 13px; font-weight: 700; line-height: 1.2; }
 & .pb-sticker--out { background: var(--uk-color-heading); color: var(--uk-color-bg); }
-& .pb-num { position: absolute; right: 10px; bottom: 6px; font-family: var(--uk-font-heading); font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--uk-color-bg); }
+& .pb-num { position: absolute; inset-inline-end: 10px; bottom: 6px; font-family: var(--uk-font-heading); font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--uk-color-bg); }
 & .pb-meta { display: grid; gap: 10px; padding: 0 4px; }
 & .pb-name { margin: 0; font-family: var(--uk-font-heading); font-size: clamp(16px, 1.35vw, 19px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--uk-color-heading); }
 & .pb-price { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-self: start; margin: 0; padding: 5px 12px; border-radius: var(--uk-radius-pill); background: var(--uk-color-accent); color: var(--uk-color-on-accent); font-size: var(--uk-text-sm); font-weight: 600; }
-& .pb-price .uk-price { flex-wrap: nowrap; gap: 6px; white-space: nowrap; }
+& .pb-price .uk-price { gap: 0 6px; white-space: nowrap; }
 & .pb-price .uk-price-was, & .pb-price .uk-price-now { color: inherit; }
-& .pb-price .uk-price-was { opacity: .78; }
 & .uk-card-rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); font-weight: 700; color: var(--uk-color-heading); line-height: inherit; }
 & .uk-card-rating .uk-stars { gap: 2px; color: inherit; }
 & .uk-card-rating .uk-stars > svg { stroke: none; }
@@ -109,7 +108,7 @@ export const styles = `
 & .pb-pages { margin-top: var(--uk-space-7); }
 @media (prefers-reduced-motion: no-preference) {
   & .pb-card { transition: transform .2s ease, box-shadow .2s ease; }
-  & .pb-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--uk-color-line-strong); }
+  & .pb-card:hover { transform: translate(calc(-3px * var(--uk-dir, 1)), -3px); box-shadow: calc(9px * var(--uk-dir, 1)) 9px 0 var(--uk-color-line-strong); }
   & .pb-alt { transition: opacity .3s ease; }
 }
 @media (max-width: 900px) {
@@ -119,9 +118,9 @@ export const styles = `
 @media (max-width: 560px) {
   & .pb-grid { gap: 14px; }
   & .pb-rail { --pb-cols: 1.6 !important; }
-  & .pb-card { padding: 7px 7px 10px; box-shadow: 4px 4px 0 var(--uk-color-line-strong); border-radius: var(--uk-radius-md); }
+  & .pb-card { padding: 7px 7px 10px; box-shadow: calc(4px * var(--uk-dir, 1)) 4px 0 var(--uk-color-line-strong); border-radius: var(--uk-radius-md); }
   & .pb-num { font-size: 30px; }
-  & .pb-sticker { top: 6px; left: 6px; padding: 4px 8px; font-size: 12px; }
+  & .pb-sticker { top: 6px; inset-inline-start: 6px; padding: 4px 8px; font-size: 12px; }
   & .pb-price { padding: 4px 10px; font-size: 14px; }
 }
 @media (hover:none){& .pb-alt{display:none}}
@@ -210,9 +209,7 @@ export default function ProductBand(p: Props) {
                   {chosen ? `${t('filter.button')} (${chosen})` : t('filter.button')}
                   <Icon name="chevron" size={18} />
                 </summary>
-                <div style={{ maxWidth: 560 }}>
-                  <FilterForm list={list} anchor={anchor} active={false} labels={{ apply: t('common.apply'), min: t('filter.min'), max: t('filter.max'), count: t('filter.count_word'), remove: t('filter.remove') }} />
-                </div>
+                <FilterForm list={list} anchor={anchor} active={false} labels={{ apply: t('common.apply'), min: t('filter.min'), max: t('filter.max'), count: t('filter.count_word'), remove: t('filter.remove') }} />
               </details>
               <ActiveFilters list={list} labels={{ remove: t('filter.remove') }} anchor={anchor} />
             </>
